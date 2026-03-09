@@ -1,10 +1,31 @@
+# Python
 venv/
 __pycache__/
 *.pyc
-*.pkl
-*.db
-uploads/
-models/
+
+# Datasets
+data/
 dataset/
-.env
+
+# Models
+models/
+*.h5
+*.pkl
+*.keras
+
+# Databases
+*.db
+
+# Generated files
+static/reports/
+static/*.pdf
+static/spectrum_*.png
+
+# Uploads
+uploads/
+
+# Mac
+.DS_Store
+
+# Blockchain runtime file
 blockchain/blockchain.json
