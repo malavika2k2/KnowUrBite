@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KnowUrBite - Officer Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .officer-header {
+            background: linear-gradient(135deg, #e74a3b, #c5301c);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .btn-officer {
+            background: #e74a3b;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+        }
+        .btn-officer:hover {
+            background: #c5301c;
+        }
+        .demo-credentials {
+            background: #fdf2f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="officer-header">
+                <h1>👮 Officer Portal</h1>
+                <p>Food Safety & Regulatory Compliance</p>
+            </div>
+
+            {% if error %}
+            <div style="background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="demo-credentials">
+                <strong>Demo Credentials:</strong><br>
+                Username: <code>officer</code><br>
+                Password: <code>officer123</code>
+            </div>
+
+            <form action="{{ url_for('officer_login') }}" method="post">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required value="officer">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required value="officer123">
+                </div>
+
+                <button type="submit" class="btn-officer">Login to Officer Portal</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="{{ url_for('home') }}">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

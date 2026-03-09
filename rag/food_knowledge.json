@@ -1,0 +1,38 @@
+{
+  "E635": {
+    "name": "Disodium 5'-ribonucleotides",
+    "type": "Flavour Enhancer",
+    "risk_level": "Moderate",
+    "description": "Used to enhance savoury taste in processed foods. Can trigger headaches or allergic reactions in sensitive individuals.",
+    "regulatory_status": "Permitted by FSSAI within limits"
+  },
+
+  "E508": {
+    "name": "Potassium Chloride",
+    "type": "Thickener / Stabilizer",
+    "risk_level": "Low",
+    "description": "Used as a salt substitute or stabilizer. Excess intake may affect people with kidney conditions.",
+    "regulatory_status": "Permitted"
+  },
+
+  "Palm Oil": {
+    "type": "Edible Oil",
+    "risk_level": "High",
+    "description": "High in saturated fat. Excess consumption linked to cardiovascular risks.",
+    "regulatory_status": "Permitted but discouraged for frequent intake"
+  },
+
+  "Yeast Extract": {
+    "type": "Flavour Enhancer",
+    "risk_level": "Moderate",
+    "description": "Natural flavour enhancer containing glutamates. May cause sensitivity reactions in some individuals.",
+    "regulatory_status": "Permitted"
+  },
+
+  "Nature Identical Flavouring": {
+    "type": "Flavouring Agent",
+    "risk_level": "Moderate",
+    "description": "Chemically synthesized compounds identical to natural flavours. Indicates high processing.",
+    "regulatory_status": "Permitted"
+  }
+}

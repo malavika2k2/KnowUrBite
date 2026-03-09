@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spectral Analysis Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #1cc88a;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .pure {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .adulterated {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .graph-title {
+            margin-top: 50px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .graph-img {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            margin-top: 40px;
+            padding: 12px 25px;
+            background: #1cc88a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #17a673;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🔬 Spectral Analysis Result</h1>
+    <p><strong>Food Type:</strong> {{ food }}</p>
+
+    {% if label and label.lower().startswith("pure") %}
+        <div class="result-box pure">
+            ✅ Prediction: {{ label }}
+        </div>
+    {% else %}
+        <div class="result-box adulterated">
+            ⚠ Prediction: {{ label }}
+        </div>
+    {% endif %}
+
+    {% if graph %}
+        <div class="graph-title">📊 Spectral Signature Graph</div>
+        <img src="{{ url_for('static', filename=graph) }}" class="graph-img">
+    {% endif %}
+    
+    {% if report %}
+    <br><br>
+    <a href="{{ url_for('static', filename='reports/' + report) }}" 
+        class="back-btn"
+        download>
+    📄 Download Lab Report
+    </a>
+    {% endif %}
+    
+    <a href="{{ url_for('lab_spectral_page') }}" class="back-btn">
+        Analyze Another Sample
+    </a>
+
+</div>
+
+</body>
+</html>

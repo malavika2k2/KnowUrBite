@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Food Adulteration Map</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+
+#map{
+height:600px;
+width:100%;
+}
+
+body{
+font-family:Arial;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>🗺 Food Adulteration Geo Monitoring</h2>
+
+<div id="map"></div>
+
+<script>
+
+var map = L.map('map').setView([20.5937,78.9629],5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:18
+}).addTo(map);
+
+var locations = {
+
+"Kochi":[9.9312,76.2673],
+"Delhi":[28.6139,77.2090],
+"Mumbai":[19.0760,72.8777]
+
+};
+
+{% for r in results %}
+
+var loc = "{{r[2]}}";
+
+if(locations[loc]){
+
+var markerColor = "{{r[1]}}".toLowerCase().includes("adulterated") ? "red" : "green";
+
+L.circleMarker(locations[loc],{
+radius:8,
+color:markerColor,
+fillOpacity:0.8
+}).addTo(map)
+.bindPopup("<b>{{r[0]}}</b><br>{{r[1]}}");
+
+}
+
+{% endfor %}
+
+</script>
+
+</body>
+</html>

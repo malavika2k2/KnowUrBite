@@ -306,3 +306,72 @@ a:hover {
     border-color: #faebcc;
     }
 }
+/* ===============================
+   Ingredient Cards
+================================ */
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.ingredient-card {
+  padding: 15px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.ingredient-card:hover {
+  transform: translateY(-4px);
+}
+
+.ingredient-card h4 {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.risk-label {
+  font-weight: bold;
+}
+
+/* Risk Colors */
+.ingredient-card.low {
+  border-left: 6px solid #2ecc71;
+}
+
+.ingredient-card.moderate {
+  border-left: 6px solid #f39c12;
+}
+
+.ingredient-card.high {
+  border-left: 6px solid #e74c3c;
+}
+
+.result-banner {
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.result-banner.processed {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.result-banner.safe {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.result-banner.adulterated {
+    background-color: #f8d7da;
+    color: #721c24;
+}

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KnowUrBite - Lab Dashboard</title>
+
+```
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+    .lab-container{
+        max-width:1400px;
+        text-align:left;
+        margin:20px auto;
+    }
+
+    .dashboard-header{
+        background:linear-gradient(135deg,#1cc88a,#17a673);
+        color:white;
+        padding:30px;
+        border-radius:10px;
+        margin-bottom:30px;
+    }
+
+    .stats-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:20px;
+        margin:30px 0;
+    }
+
+    .stat-card{
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        text-align:center;
+        border-left:4px solid #1cc88a;
+    }
+
+    .stat-number{
+        font-size:2em;
+        font-weight:bold;
+        color:#1cc88a;
+    }
+
+    .nav-tabs{
+        display:flex;
+        margin:20px 0;
+        border-bottom:2px solid #e3e6f0;
+        flex-wrap:wrap;
+    }
+
+    .nav-tab{
+        padding:12px 25px;
+        cursor:pointer;
+        border-bottom:3px solid transparent;
+        background:#f8f9fc;
+        margin:0 5px 5px 0;
+        border-radius:5px 5px 0 0;
+    }
+
+    .nav-tab.active{
+        background:white;
+        border-bottom:3px solid #1cc88a;
+        font-weight:bold;
+        color:#1cc88a;
+    }
+
+    .tab-content{
+        display:none;
+        background:white;
+        padding:25px;
+        border-radius:0 10px 10px 10px;
+        box-shadow:0 2px 15px rgba(0,0,0,0.1);
+        margin-bottom:30px;
+    }
+
+    .tab-content.active{
+        display:block;
+    }
+
+    .request-card{
+        border:1px solid #e3e6f0;
+        padding:20px;
+        margin:15px 0;
+        border-radius:8px;
+        border-left:4px solid #4e73df;
+    }
+
+    .request-card.high-priority{
+        border-left-color:#e74a3b;
+        background:#fdf2f2;
+    }
+
+    .request-card.collaboration{
+        border-left-color:#f6c23e;
+        background:#fef8e6;
+    }
+
+    .btn{
+        padding:8px 16px;
+        border:none;
+        border-radius:4px;
+        cursor:pointer;
+        margin:5px;
+        font-size:0.9em;
+        text-decoration:none;
+        display:inline-block;
+    }
+
+    .btn-accept{background:#1cc88a;color:white;}
+    .btn-collaborate{background:#f6c23e;color:white;}
+    .btn-details{background:#4e73df;color:white;}
+    .btn-transfer{background:#6f42c1;color:white;}
+
+    .test-form-grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+    }
+
+    .form-section{
+        background:#f8f9fc;
+        padding:20px;
+        border-radius:8px;
+        margin:15px 0;
+    }
+
+    .health-impact{
+        background:#fff3cd;
+        border-left:4px solid #ffc107;
+    }
+
+    .lab-network-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:20px;
+    }
+
+    .lab-card{
+        border:1px solid #e3e6f0;
+        padding:20px;
+        border-radius:8px;
+        text-align:center;
+    }
+
+    .demo-notice{
+        background:#e7f3ff;
+        border-left:4px solid #4e73df;
+        padding:15px;
+        margin:15px 0;
+        border-radius:5px;
+    }
+
+    .form-group{margin-bottom:15px;}
+
+    .form-group label{
+        display:block;
+        margin-bottom:5px;
+        font-weight:bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+        width:100%;
+        padding:8px;
+        border:1px solid #ddd;
+        border-radius:4px;
+    }
+
+    .btn-danger{
+        background:#e74a3b;
+        color:white;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container lab-container">
+
+```
+<!-- HEADER -->
+<div class="dashboard-header">
+
+    <h1>🔬 Lab Team Dashboard</h1>
+    <p>Scientific Analysis & Multi-Lab Collaboration Platform</p>
+
+    <div style="margin-top:15px;">
+        <a href="{{ url_for('lab_results_history') }}" class="btn btn-details">
+            📊 View Lab History
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            Logout
+        </a>
+    </div>
+
+    
+
+</div>
+
+
+<!-- DEMO NOTICE -->
+<div class="demo-notice">
+    <strong>🔧 Demo Mode:</strong> Some features will work fully after DB integration.
+</div>
+
+
+<!-- STATISTICS -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-number">
+            {{ pending_requests|length if pending_requests else 0 }}
+        </div>
+        <div>Public Requests</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">
+            {{ lab_collaboration_requests|length if lab_collaboration_requests else 0 }}
+        </div>
+        <div>Lab Collaborations</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">
+            {{ active_tests|length if active_tests else 0 }}
+        </div>
+        <div>Active Tests</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">
+            {{ available_labs|length if available_labs else 3 }}
+        </div>
+        <div>Available Labs</div>
+    </div>
+
+</div>
+
+
+<!-- TABS -->
+<div class="nav-tabs">
+
+    <div class="nav-tab active" onclick="showTab('public-requests')">
+        Public Requests ({{ pending_requests|length if pending_requests else 0 }})
+    </div>
+
+    <div class="nav-tab" onclick="showTab('active-tests')">
+        Active Tests
+    </div>
+
+    <div class="nav-tab" onclick="showTab('submit-results')">
+        Submit Analysis
+    </div>
+
+    <div class="nav-tab" onclick="showTab('enose-test')">
+        E-Nose Analysis
+    </div>
+
+    <div class="nav-tab" onclick="showTab('lab-network')">
+        Lab Network
+    </div>
+
+</div>
+<!-- PUBLIC REQUESTS TAB -->
+<div id="public-requests" class="tab-content active">
+
+<h2>Public Lab Verification Requests</h2>
+
+{% if pending_requests %}
+
+{% for req in pending_requests %}
+
+<div class="request-card">
+
+<p><strong>Request ID:</strong> {{ req[0] }}</p>
+<p><strong>Food:</strong> {{ req[2] }}</p>
+<p><strong>AI Prediction:</strong> {{ req[3] }}</p>
+
+<a href="/accept_lab_request/{{ req[0] }}" class="btn btn-accept">
+Accept Test
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No pending lab verification requests.</p>
+
+{% endif %}
+
+</div>
+
+<!-- ACTIVE TESTS TAB -->
+<div id="active-tests" class="tab-content">
+
+<h2>Active Lab Tests</h2>
+
+{% if active_tests %}
+
+{% for test in active_tests %}
+
+<div class="request-card">
+
+<p><strong>Test ID:</strong> {{ test[0] }}</p>
+<p><strong>Food:</strong> {{ test[1] }}</p>
+<p><strong>Status:</strong> {{ test[2] }}</p>
+
+<a href="/enose_analysis/{{ test[0] }}" class="btn btn-accept">
+Run E-Nose Analysis
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No active tests currently.</p>
+
+{% endif %}
+
+</div>
+
+<!-- ENOSE TAB -->
+<div id="enose-test" class="tab-content">
+
+    <h2>👃 E-Nose Adulteration Detection</h2>
+
+    <form action="{{ url_for('analyze_enose') }}" method="post">
+
+        <div class="form-group">
+            <label>Select Food:</label>
+            <select name="food" required>
+                <option value="milk">Milk</option>
+                <option value="honey">Honey</option>
+                <option value="oil">Oil</option>
+
+                <option value="turmeric">Turmeric</option>
+                <option value="chilli">Chilli Powder</option>
+                <option value="pepper">Black Pepper</option>
+                <option value="coriander">Coriander Powder</option>
+                <option value="cumin">Cumin</option>
+                <option value="cardamom">Cardamom</option>
+                <option value="clove">Clove</option>
+
+
+            </select>
+        </div>
+
+        <h4>Sensor Readings</h4>
+
+        <div class="test-form-grid">
+
+            <div>
+                <input type="number" step="0.01" name="mq2" placeholder="MQ2" required>
+                <input type="number" step="0.01" name="mq3" placeholder="MQ3" required>
+                <input type="number" step="0.01" name="mq4" placeholder="MQ4" required>
+                <input type="number" step="0.01" name="mq5" placeholder="MQ5" required>
+                <input type="number" step="0.01" name="mq6" placeholder="MQ6" required>
+            </div>
+
+            <div>
+                <input type="number" step="0.01" name="mq8" placeholder="MQ8" required>
+                <input type="number" step="0.01" name="mq135" placeholder="MQ135" required>
+                <input type="number" step="0.01" name="mq138" placeholder="MQ138" required>
+                <input type="number" step="0.01" name="temperature" placeholder="Temperature">
+                <input type="number" step="0.01" name="humidity" placeholder="Humidity">
+            </div>
+
+        </div>
+
+        <br>
+
+        <input type="submit" value="Analyze with E-Nose" class="btn btn-accept">
+
+    </form>
+
+</div>
+<!-- SUBMIT RESULTS TAB -->
+<div id="submit-results" class="tab-content">
+
+    <h2>📊 Submit Comprehensive Analysis</h2>
+
+    <!-- Spectral Verification Button -->
+    <div style="margin-bottom:20px;">
+        <a href="{{ url_for('lab_spectral_page') }}" class="btn btn-details">
+            🔬 Open AI Spectral Verification
+        </a>
+    </div>
+
+    <div class="demo-notice">
+        Demo scientific submission form.
+    </div>
+
+    <form action="{{ url_for('submit_comprehensive_lab_results') }}" 
+          method="post" 
+          enctype="multipart/form-data">
+
+        <!-- SELECT TEST -->
+        <div class="form-group">
+            <label>Select Test:</label>
+
+            <select name="test_id" required>
+                <option value="">Choose...</option>
+
+                {% for test in active_tests or [] %}
+                    <option value="{{ test[0] }}">
+                        Test #{{ test[0] }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="test-form-grid">
+
+            <!-- LEFT SECTION -->
+            <div class="form-section">
+
+                <h4>🧪 Test Configuration</h4>
+
+                <div class="form-group">
+                    <label>Primary Test Type</label>
+
+                    <select name="test_type">
+                        <option>FTIR Analysis</option>
+                        <option>UV Spectroscopy</option>
+                        <option>E-Nose VOC</option>
+                        <option>Chemical Test</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Spectral File</label>
+                    <input type="file" name="spectral_data">
+                </div>
+
+            </div>
+
+            <!-- RIGHT SECTION -->
+            <div class="form-section">
+
+                <h4>📝 Analysis Results</h4>
+
+                <div class="form-group">
+                    <label>Technical Summary</label>
+                    <textarea name="results_summary" required></textarea>
+                </div>
+
+                <div class="form-group health-impact">
+                    <label>Health Impact</label>
+                    <textarea name="health_impact" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Final Status</label>
+
+                    <select name="adulteration_status">
+                        <option>Not Detected</option>
+                        <option>Suspected</option>
+                        <option>Confirmed</option>
+                        <option>Inconclusive</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <input 
+            type="submit" 
+            value="Submit Comprehensive Analysis" 
+            class="btn btn-accept">
+
+    </form>
+
+</div>
+
+<!-- LAB NETWORK TAB -->
+<div id="lab-network" class="tab-content">
+
+<h2>🤝 Multi-Lab Collaboration</h2>
+
+<div class="form-section">
+
+<h3>Find External Lab Support</h3>
+
+<form method="POST" action="/find_external_lab">
+
+<div class="form-group">
+
+<label><b>Device Needed</b></label>
+
+<select name="device">
+<option value="ENose">E-Nose</option>
+<option value="Spectral">Spectral Analysis</option>
+<option value="Chemical">Chemical Testing</option>
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label><b>State</b></label>
+
+<input type="text" name="state" placeholder="Enter State">
+
+</div>
+
+<button type="submit" class="btn btn-collaborate">
+🔍 Find Labs
+</button>
+
+</form>
+
+</div>
+
+
+{% if matched_labs %}
+
+<div class="form-section">
+
+<h3>🏥 Recommended Labs</h3>
+
+{% for lab in matched_labs %}
+
+<div class="request-card collaboration">
+
+<p><strong>{{lab.lab_name}}</strong></p>
+
+<p>State: {{lab.state}}</p>
+
+<p>Contact Person: {{lab.contact_person}}</p>
+
+<p>Phone: {{lab.phone}}</p>
+
+<p>Email: {{lab.email}}</p>
+
+<a href="mailto:{{lab.email}}" class="btn btn-accept">
+Request Support
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<!-- NAVIGATION -->
+<div style="margin-top:30px;text-align:center;">
+    <a href="{{ url_for('home') }}">← Back to Home</a>
+</div>
+```
+
+</div>
+
+<script>
+
+function showTab(tabName){
+
+    document.querySelectorAll('.tab-content')
+        .forEach(t => t.classList.remove('active'));
+
+    document.querySelectorAll('.nav-tab')
+        .forEach(t => t.classList.remove('active'));
+
+    document.getElementById(tabName)
+        .classList.add('active');
+}
+
+window.onload = function(){
+
+    if(window.location.hash === "#lab-network"){
+        showTab("lab-network")
+    }
+
+}
+
+</script>
+
+</body>
+</html>

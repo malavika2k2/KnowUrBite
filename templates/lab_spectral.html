@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab Spectral Verification</title>
+</head>
+<body>
+
+<h1>🔬 Spectral Food Adulteration Verification (Lab Only)</h1>
+
+<form action="/lab_spectral" method="post" enctype="multipart/form-data">
+
+    <h3>Food Type</h3>
+    <input type="text" name="food" placeholder="e.g., honey, oil" required>
+
+    <hr>
+
+    <h3>Method A — Upload Spectral File</h3>
+    <input type="file" name="spectral_file">
+
+    <p><b>OR</b></p>
+
+    <h3>Method B — Enter Spectral Features Manually</h3>
+
+    Mean Absorbance:
+    <input type="number" step="0.000001" name="mean_abs"><br><br>
+
+    Peak Intensity:
+    <input type="number" step="0.000001" name="peak_int"><br><br>
+
+    Variance:
+    <input type="number" step="0.000001" name="variance"><br><br>
+
+    Key Wavelength Response:
+    <input type="number" step="0.000001" name="response"><br><br>
+
+    <button type="submit">Analyze Spectral Data</button>
+</form>
+
+</body>
+</html>

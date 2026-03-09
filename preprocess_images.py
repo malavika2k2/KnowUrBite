@@ -12,7 +12,7 @@ for category in ['pure', 'adulterated']:
     os.makedirs(os.path.join(processed_images_path, category), exist_ok=True)
 
 # Define image size
-image_size = (128, 128)
+image_size = (224, 224)
 
 print("Starting image preprocessing...")
 for category in ['pure', 'adulterated']:

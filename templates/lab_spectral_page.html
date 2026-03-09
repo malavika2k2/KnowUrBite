@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spectral Verification - Lab</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1cc88a;
+            margin-bottom: 10px;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fc;
+            border-radius: 10px;
+            border-left: 5px solid #1cc88a;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .or-divider {
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #888;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #1cc88a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #17a673;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: #4e73df;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔬 Spectral Food Adulteration Verification</h1>
+    <p>Laboratory-only AI spectral analysis module</p>
+
+    <form action="{{ url_for('analyze_spectral') }}" method="POST" enctype="multipart/form-data">
+
+        <!-- FOOD TYPE -->
+        <div class="section">
+            <label>Food Type</label>
+            <input type="text" name="food" placeholder="e.g., honey, oil" required>
+        </div>
+
+        <!-- METHOD A -->
+        <div class="section">
+            <h3>Method A — Upload Spectral File</h3>
+            <input type="file" name="spectral_file" accept=".csv,.txt">
+        </div>
+
+        <div class="or-divider">OR</div>
+
+        <!-- METHOD B -->
+        <div class="section">
+            <h3>Method B — Enter Spectral Features Manually</h3>
+
+            <label>Mean Absorbance</label>
+            <input type="number" step="any" name="mean_abs">
+
+            <label>Peak Intensity</label>
+            <input type="number" step="any" name="peak_int">
+
+            <label>Variance</label>
+            <input type="number" step="any" name="variance">
+
+            <label>Key Wavelength Response</label>
+            <input type="number" step="any" name="response">
+        </div>
+
+        <button type="submit" class="btn">Analyze Spectral Data</button>
+
+    </form>
+
+    <a href="{{ url_for('lab_dashboard') }}" class="back-link">← Back to Lab Dashboard</a>
+
+</div>
+
+</body>
+</html>

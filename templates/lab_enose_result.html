@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Nose Result</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; }
+        .box {
+            max-width: 700px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .pure { color: green; font-size: 22px; }
+        .adulterated { color: red; font-size: 22px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>👃 E-Nose Analysis Result</h2>
+    <p><strong>Food:</strong> {{ food }}</p>
+
+    {% if label.lower().startswith("pure") %}
+        <p class="pure">✅ Prediction: {{ label }}</p>
+    {% else %}
+        <p class="adulterated">⚠ Prediction: {{ label }}</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('lab_dashboard') }}">← Back to Lab Dashboard</a>
+</div>
+
+</body>
+</html>

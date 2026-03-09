@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Select Check Method</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.method-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.method-card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.method-card:hover{
+transform:translateY(-5px);
+}
+
+.method-card h3{
+margin-bottom:10px;
+}
+
+.method-card p{
+color:#555;
+}
+
+.select-btn{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+background:#27ae60;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.select-btn:hover{
+background:#219150;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Select Check Method</h1>
+
+<div class="method-grid">
+
+<!-- IMAGE -->
+
+<div class="method-card">
+
+<h3>🖼 Image Analysis</h3>
+
+<p>
+Upload food image for visual adulteration detection
+</p>
+
+<a href="/upload_image">
+<button class="select-btn">Select</button>
+</a>
+
+</div>
+
+
+<!-- AUDIO -->
+
+<div class="method-card">
+
+<h3>🎧 Audio Analysis</h3>
+
+<p>
+Upload audio of pouring / shaking food product
+</p>
+
+<a href="/upload_audio">
+<button class="select-btn">Select</button>
+</a>
+
+</div>
+
+
+<!-- INGREDIENTS -->
+
+<div class="method-card">
+
+<h3>📝 Ingredients Analysis</h3>
+
+<p>
+Analyze food label ingredients using NLP
+</p>
+
+<a href="/upload_ingredients">
+<button class="select-btn">Select</button>
+</a>
+
+</div>
+
+
+<!-- COMBINED -->
+
+<div class="method-card">
+
+<h3>🤖 Combined AI Analysis</h3>
+
+<p>
+Run Image + Audio + Ingredient detection together
+</p>
+
+<a href="/combined_analysis">
+<button class="select-btn">Run AI Scan</button>
+</a>
+
+</div>
+
+</div>
+
+<br><br>
+
+<a href="/public_dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

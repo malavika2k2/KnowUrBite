@@ -1,69 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>KnowUrBite - Report Summary</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<title>Food Safety Report</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+text-align:center;
+}
+
+.report-box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 3px 15px rgba(0,0,0,0.1);
+max-width:600px;
+margin:auto;
+}
+
+.result{
+font-size:18px;
+margin:10px 0;
+}
+
+.btn{
+padding:10px 20px;
+background:#1cc88a;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+text-decoration:none;
+}
+
+</style>
+
 </head>
+
 <body>
-    <div class="container">
-        <h1>Report Submission Complete!</h1>
-        <p>Thank you for your submission. Your report has been logged and sent to the Food Safety Officers for review.</p>
-        
-        {% if database_error %}
-        <div class="alert alert-warning">
-            <strong>Note:</strong> There was an issue saving your report to the database, but your submission was received.
-        </div>
-        {% endif %}
-        
-        <div class="report-details">
-            <h2>Your Report Details</h2>
-            
-            <div class="detail-section">
-                <h3>Analysis Result:</h3>
-                <p class="prediction-result">{{ result }}</p>
-            </div>
-            
-            <div class="detail-section">
-                <h3>Your Review:</h3>
-                <p>{{ review }}</p>
-            </div>
-            
-            <div class="detail-section">
-                <h3>Vendor Information:</h3>
-                <p>{{ vendor_info }}</p>
-            </div>
-            
-            <div class="detail-section">
-                <h3>Food Image:</h3>
-                {% if food_image %}
-                    <img src="{{ url_for('uploaded_file', filename=food_image) }}" alt="Submitted Food Image" style="max-width: 300px; height: auto;">
-                    <p>{{ food_image }}</p>
-                {% else %}
-                    <p>No food image was submitted.</p>
-                {% endif %}
-            </div>
-            
-            <div class="detail-section">
-                <h3>Proof Image:</h3>
-                {% if proof_image %}
-                    <img src="{{ url_for('uploaded_file', filename=proof_image) }}" alt="Proof Image" style="max-width: 300px; height: auto;">
-                    <p>{{ proof_image }}</p>
-                {% else %}
-                    <p>No proof image was provided.</p>
-                {% endif %}
-            </div>
-            
-            <div class="detail-section">
-                <h3>Ingredients Analysis:</h3>
-                <p>{{ ingredients_result }}</p>
-            </div>
-        </div>
-        
-        <div class="action-buttons">
-            <a href="{{ url_for('public_dashboard') }}" class="btn-primary">Back to Dashboard</a>
-            <a href="{{ url_for('check_method') }}" class="btn-secondary">Submit Another Report</a>
-        </div>
-    </div>
+
+<div class="report-box">
+
+<h2>🧾 KnowUrBite Food Safety Report</h2>
+
+<div class="result">Image Analysis: {{image_result}}</div>
+<div class="result">Audio Analysis: {{audio_result}}</div>
+<div class="result">Ingredient Analysis: {{nlp_result}}</div>
+
+<br>
+
+<a href="{{ url_for('static', filename=report_file) }}" class="btn">
+Download PDF Report
+</a>
+
+</div>
+
 </body>
 </html>

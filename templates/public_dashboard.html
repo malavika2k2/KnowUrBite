@@ -1,29 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>KnowUrBite - Public Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta charset="UTF-8">
+
+<title>KnowUrBite - Public Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
+
 <body>
-    <div class="container">
-        <h1>Welcome to KnowUrBite</h1>
-        <h2>Public User Dashboard</h2>
-        
-        <div class="safety-tips">
-            <h3>Food Safety Tips</h3>
-            <ul>
-                <li>Check for unusual colors or textures in food products</li>
-                <li>Buy from reputable vendors with proper certifications</li>
-                <li>Look for FSSAI license number on food packages</li>
-                <li>Be cautious of products sold at unusually low prices</li>
-            </ul>
-        </div>
-        
-        <div class="action-buttons">
-            <a href="{{ url_for('check_method') }}" class="btn-primary">Check for Adulteration</a>
-            <a href="#" class="btn-secondary">View Previous Reports</a>
-        </div>
-    </div>
+
+<div class="container">
+
+<h1>Welcome to KnowUrBite</h1>
+
+<h2>Public User Dashboard</h2>
+
+<div style="position:fixed; top:20px; right:30px; z-index:1000;">
+<a href="/logout">
+<button style="
+background:#e74c3c;
+color:white;
+padding:10px 18px;
+border:none;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+">
+🚪 Logout
+</button>
+</a>
+</div>
+
+<div class="safety-tips">
+
+<h3>Food Safety Tips</h3>
+
+<ul>
+<li>Check for unusual colors or textures in food products</li>
+<li>Buy from reputable vendors with proper certifications</li>
+<li>Look for FSSAI license number on food packages</li>
+<li>Be cautious of products sold at unusually low prices</li>
+</ul>
+
+</div>
+
+<div class="action-buttons">
+
+<a href="{{ url_for('check_method') }}" class="btn-primary">
+Check for Adulteration
+</a>
+
+<a href="{{ url_for('previous_reports') }}" class="btn-secondary">
+View Previous Reports
+</a>
+
+</div>
+
+</div>
+
 </body>
 </html>

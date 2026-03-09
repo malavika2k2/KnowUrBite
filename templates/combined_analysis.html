@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Combined AI Analysis</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+text-align:center;
+}
+
+button{
+padding:12px 20px;
+background:#27ae60;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#219150;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🤖 Combined AI Analysis</h2>
+
+<p>Upload all inputs for advanced adulteration detection</p>
+
+<form action="/check_adulteration" method="POST" enctype="multipart/form-data">
+
+<input type="hidden" name="check_type" value="combined">
+
+<p><b>Upload Food Image</b></p>
+<input type="file" name="food_image">
+
+<p><b>Upload Audio Sample</b></p>
+<input type="file" name="audio_sample">
+
+<p><b>Enter Ingredients</b></p>
+<textarea name="ingredients_text" rows="4" style="width:100%;"></textarea>
+
+<br><br>
+
+<button type="submit">Run AI Analysis</button>
+
+</form>
+
+<br>
+
+<a href="/check_method">⬅ Back</a>
+
+</div>
+
+</body>
+</html>
